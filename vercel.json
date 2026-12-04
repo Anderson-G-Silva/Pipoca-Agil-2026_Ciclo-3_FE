@@ -1,0 +1,9 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "rewrites": [
+    { "source": "/user/:path*", "destination": "https://pipoca-agil-2026-ciclo-3.onrender.com/user/:path*" },
+    { "source": "/service", "destination": "https://pipoca-agil-2026-ciclo-3.onrender.com/service" },
+    { "source": "/service/:path*", "destination": "https://pipoca-agil-2026-ciclo-3.onrender.com/service/:path*" },
+    { "source": "/(.*)", "destination": "/index.html" }
+  ]
+}
