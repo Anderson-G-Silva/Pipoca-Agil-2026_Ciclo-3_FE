@@ -1,0 +1,113 @@
+.login-page {
+  position: relative;
+  overflow: hidden;
+  min-height: calc(100vh - var(--header-height));
+  min-height: calc(100dvh - var(--header-height));
+}
+
+/* Formas suaves de fundo, como no Figma */
+.login-page__bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.login-page__blob { fill: var(--color-blob); }
+
+.login-page__inner {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(22rem, 28rem);
+  gap: clamp(2rem, 5vw, 5rem);
+  align-items: start;
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: clamp(2rem, 4vw, 3rem) var(--gutter) 0;
+}
+
+.hero { display: flex; flex-direction: column; }
+
+.hero__title {
+  color: var(--color-heading);
+  font-size: clamp(2rem, 3.6vw, 3.25rem);
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+.hero__title strong { font-weight: 800; }
+
+.hero__subtitle {
+  margin-top: 1rem;
+  color: var(--color-text);
+  font-size: clamp(1rem, 1.3vw, 1.125rem);
+  font-weight: 600;
+}
+
+.hero__image {
+  /* A foto fica logo abaixo do subtítulo e avança um pouco por trás do cartão, como no Figma */
+  position: relative;
+  z-index: 0;
+  width: calc(100% + clamp(2rem, 8vw, 7rem));
+  max-width: 50rem;
+  height: auto;
+  margin-top: 1.5rem;
+  margin-left: -0.5rem;
+}
+
+.login-page__form { position: relative; z-index: 1; padding-bottom: 3rem; }
+
+.login-page__notice {
+  margin-top: 1rem;
+  padding: 0.75rem 1rem;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  color: var(--color-text);
+  font-size: 0.9375rem;
+  text-align: center;
+}
+
+/* Notebook / tablet em paisagem */
+@media (max-width: 1100px) {
+  .login-page__inner { grid-template-columns: minmax(0, 1fr) minmax(20rem, 25rem); }
+}
+
+/* Tablet em retrato e celulares: uma coluna */
+@media (max-width: 860px) {
+  .login-page__inner {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    max-width: 34rem;
+  }
+  .hero { text-align: center; }
+  .hero__image {
+  /* A foto fica logo abaixo do subtítulo e avança um pouco por trás do cartão, como no Figma */
+  position: relative;
+  z-index: 0;
+  width: calc(100% + clamp(2rem, 8vw, 7rem));
+  max-width: 50rem;
+  height: auto;
+  margin-top: 1.5rem;
+  margin-left: -0.5rem;
+}
+
+@media (max-width: 480px) {
+  .hero__title br { display: none; }
+  .login-page__inner { padding-top: 1.5rem; }
+}
+
+/* Telas baixas (notebook com zoom / celular deitado) */
+@media (max-height: 700px) and (min-width: 861px) {
+  .hero__image {
+  /* A foto fica logo abaixo do subtítulo e avança um pouco por trás do cartão, como no Figma */
+  position: relative;
+  z-index: 0;
+  width: calc(100% + clamp(2rem, 8vw, 7rem));
+  max-width: 50rem;
+  height: auto;
+  margin-top: 1.5rem;
+  margin-left: -0.5rem;
+}
