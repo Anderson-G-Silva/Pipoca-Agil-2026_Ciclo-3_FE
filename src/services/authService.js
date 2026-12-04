@@ -38,6 +38,8 @@ export async function login({ email, password }, { signal } = {}) {
       throw new AuthError('O servidor demorou para responder. Tente novamente em instantes.')
     }
     if (error.name === 'AbortError') throw error
+    // Falha de rede ou bloqueio de CORS (o navegador não informa qual dos dois)
+    console.error('[login] Falha de rede/CORS ao chamar', `${API_URL}${LOGIN_PATH}`, error)
     throw new AuthError('Não foi possível conectar ao servidor. Verifique sua conexão e tente novamente.')
   } finally {
     clearTimeout(timeoutId)
@@ -50,8 +52,18 @@ export async function login({ email, password }, { signal } = {}) {
     return session
   }
 
-  if ([400, 401, 403, 404].includes(response.status)) {
+  // O backend responde 403 (ou 401) quando o e-mail ou a senha estão errados
+  if ([400, 401, 403].includes(response.status)) {
     throw new AuthError('E-mail ou senha inválidos. Confira os dados e tente novamente.', response.status)
+  }
+
+  // 404/405: a requisição não chegou ao backend (ex.: proxy ou rewrite ausente no servidor do front)
+  if ([404, 405].includes(response.status)) {
+    console.error(`[login] ${response.status} em ${response.url}. Verifique o proxy/rewrite para o backend.`)
+    throw new AuthError(
+      'Não foi possível acessar o serviço de login (erro de configuração do servidor). Tente novamente mais tarde.',
+      response.status,
+    )
   }
 
   throw new AuthError('Ocorreu um erro no servidor. Tente novamente em instantes.', response.status)

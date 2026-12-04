@@ -60,7 +60,14 @@ Usuário de teste: `cab@exemplo.com` / `Teste1234%`.
 Em desenvolvimento, o Vite faz **proxy** de `/user/**` para o backend (veja `vite.config.js`).
 Isso evita o bloqueio de CORS (`/service` também passa pelo proxy) e mantém o cookie de sessão na mesma origem.
 
-### Produção
+### Publicação na Vercel
+
+O arquivo `vercel.json` faz a Vercel repassar `/user/**` e `/service` para o backend no Render
+(como o proxy do Vite faz em desenvolvimento) e devolve `index.html` nas demais rotas.
+Assim não há CORS e o cookie de sessão fica no domínio do front. **Não** defina `VITE_API_URL`
+na Vercel (deixe vazia ou remova).
+
+### Produção (outros servidores)
 
 O backend hoje libera CORS com `allowedOrigins("*")` e sem `allowCredentials`, e o Spring
 Security não tem `.cors()` habilitado. Para o navegador chamar a API direto de outro domínio
@@ -89,13 +96,14 @@ src/
   utils/        people (nomes, Dr./Dra.) e format (data, especialidade)
   hooks/        useAccessibility (A−/A+ e alto contraste)
   styles/       global.css (tokens de design e reset)
-  assets/       hero-login.png (foto da tela de login)
+  assets/       hero-login.svg (imagem provisória)
 ```
 
 ## Imagem do Figma
 
-A foto do casal fica em `src/assets/hero-login.png` (exportada do Figma) e é importada em
-`src/pages/LoginPage.jsx`.
+A foto do casal está como **imagem provisória** (`src/assets/hero-login.svg`). Para usar a
+original, exporte-a do Figma (PNG ou WebP, 2x) para `src/assets/hero-login.png` e troque o
+`import` em `src/pages/LoginPage.jsx`.
 
 ## Acessibilidade
 
