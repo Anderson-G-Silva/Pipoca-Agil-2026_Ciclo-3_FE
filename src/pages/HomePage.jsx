@@ -14,6 +14,7 @@ import {
   UserPlusIcon,
 } from '../components/Icons.jsx'
 import { useAgenda } from '../context/AgendaContext.jsx'
+import { useAuth } from '../context/AuthContext.jsx'
 import { firstName, welcomeWord } from '../utils/people.js'
 import './AppPages.css'
 
@@ -25,7 +26,10 @@ const SERVICES = [
 ]
 
 export default function HomePage() {
-  const { next, patientName, status } = useAgenda()
+  const { next, patientName: agendaName } = useAgenda()
+  const { session } = useAuth()
+  // Nome vindo do login (userName); se o backend não enviar, usa o nome do paciente da agenda
+  const patientName = session?.userName || agendaName
   const navigate = useNavigate()
   const [notice, setNotice] = useState('')
   const soon = (what) => setNotice(`${what} estará disponível em breve.`)
@@ -38,7 +42,7 @@ export default function HomePage() {
         <header className="page-heading">
           <h1 className="page-heading__title">{name ? `Olá, ${name.toUpperCase()}!` : 'Olá!'}</h1>
           <p className="page-heading__subtitle">
-            {status === 'success' && patientName ? welcomeWord(patientName) : 'Boas-vindas'} ao Atende Você. Aqui você
+            {patientName ? welcomeWord(patientName) : 'Boas-vindas'} ao Atende Você. Aqui você
             acompanha suas consultas e atendimentos.
           </p>
         </header>

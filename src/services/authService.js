@@ -47,7 +47,17 @@ export async function login({ email, password }, { signal } = {}) {
   }
 
   if (response.ok) {
-    const session = { email: email.trim(), loggedAt: new Date().toISOString() }
+    // O backend devolve os dados do usuário (LoginResponse). Se vier vazio, segue só com o e-mail.
+    const user = await readJson(response)
+    const session = {
+      email: user?.email ?? email.trim(),
+      // Ignora se o backend mandar o e-mail no lugar do nome
+      userName: user?.userName && !user.userName.includes('@') ? user.userName : '',
+      userType: user?.userType ?? '',
+      userId: user?.id ?? '',
+      patientId: user?.patientId ?? '',
+      loggedAt: new Date().toISOString(),
+    }
     sessionStorage.setItem(SESSION_KEY, JSON.stringify(session))
     return session
   }
@@ -67,6 +77,15 @@ export async function login({ email, password }, { signal } = {}) {
   }
 
   throw new AuthError('Ocorreu um erro no servidor. Tente novamente em instantes.', response.status)
+}
+
+async function readJson(response) {
+  try {
+    const text = await response.text()
+    return text ? JSON.parse(text) : null
+  } catch {
+    return null
+  }
 }
 
 export function getSession() {

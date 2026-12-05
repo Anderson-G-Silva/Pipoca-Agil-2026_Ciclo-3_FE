@@ -19,9 +19,11 @@ function PublicLayout({ a11y }) {
 }
 
 function PrivateHeader({ a11y }) {
-  const { signOut } = useAuth()
+  const { session, signOut } = useAuth()
   const { patientName } = useAgenda()
-  return <Header a11y={a11y} brand="Atende Você" userName={patientName} onLogout={() => signOut()} />
+  // Nome vindo do login (userName); se o backend não enviar, usa o nome do paciente da agenda
+  const userName = session?.userName || patientName
+  return <Header a11y={a11y} brand="Atende Você" userName={userName} onLogout={() => signOut()} />
 }
 
 function PrivateLayout({ a11y }) {
